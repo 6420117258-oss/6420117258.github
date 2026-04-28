@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เสี่ยงเซียมซีมงคล 30 หมายเลข</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --shrine-red: #B22222;
+            --gold: #FFD700;
+            --cream: #FFF8DC;
+            --dark-red: #8B0000;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* พื้นหลังแนวศาลเจ้า */
+        .shrine-container {
+            width: 100%;
+            max-width: 500px;
+            height: 90vh;
+            background: linear-gradient(to bottom, #FFEFBA, #FFFFFF);
+            position: relative;
+            border-left: 15px solid var(--shrine-red);
+            border-right: 15px solid var(--shrine-red);
+            box-shadow: 0 0 50px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* หลังคาศาลเจ้าด้านบน */
+        .roof {
+            width: calc(100% + 30px);
+            height: 40px;
+            background-color: #2E8B57; /* สีเขียวหัวเป็ดตามรูป */
+            border-bottom: 6px solid var(--shrine-red);
+            z-index: 10;
+        }
+
+        /* ป้ายคำสั่งด้านบน */
+        .instruction-panel {
+            margin-top: 20px;
+            background: #FFFBE6;
+            border: 2px solid #D4A017;
+            border-radius: 50px;
+            padding: 10px 30px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 5;
+        }
+
+        .instruction-panel p {
+            margin: 0;
+            color: #5D4037;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* กระบอกเซียมซี 3D Cartoon */
+        .siamsi-box {
+            margin-top: 100px;
+            position: relative;
+            width: 140px;
+            height: 200px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .cylinder {
+            width: 100%;
+            height: 100%;
+            background: var(--shrine-red);
+            border-radius: 15px 15px 10px 10px;
+            position: relative;
+            box-shadow: inset -10px 0 20px rgba(0,0,0,0.3), 5px 10px 20px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid var(--dark-red);
+        }
+
+        /* ลายบนกระบอก */
+        .emblem {
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            transform: rotate(45deg);
+            border: 2px solid #B8860B;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .emblem::after {
+            content: '签'; /* อักษรจีนเซียมซี */
+            transform: rotate(-45deg);
+            font-size: 2rem;
+            color: var(--dark-red);
+            font-weight: bold;
+        }
+
+        /* ไม้เซียมซี */
+        .sticks-container {
+            position: absolute;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            z-index: -1;
+        }
+
+        .stick {
+            width: 15px;
+            height: 120px;
+            background: #F5DEB3;
+            margin: 0 2px;
+            border-radius: 5px 5px 0 0;
+            border: 1px solid #DEB887;
+            position: relative;
+        }
+
+        .stick-top {
+            width: 100%;
+            height: 20px;
+            background: var(--shrine-red);
+            border-radius: 5px 5px 0 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dot { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; margin: 1px; }
+
+        /* แอนิเมชันเขย่า */
+        @keyframes shake {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-5px, 5px) rotate(-5deg); }
+            50% { transform: translate(5px, -5px) rotate(5deg); }
+            75% { transform: translate(-5px, -5px) rotate(-2deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        .shaking { animation: shake 0.2s infinite; }
+
+        /* ปุ่มเริ่ม */
+        .btn-start {
+            margin-top: 50px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFD700 100%);
+            border: 3px solid #8B4513;
+            padding: 15px 50px;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #5D4037;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #8B4513;
+            transition: all 0.1s;
+        }
+
+        .btn-start:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #8B4513;
+        }
+
+        /* หน้าจอผลลัพธ์ */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .result-card {
+            background: white;
+            width: 80%;
+            max-width: 400px;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 8px solid var(--shrine-red);
+            position: relative;
+        }
+
+        .result-number {
+            font-size: 3rem;
+            color: var(--shrine-red);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .result-text {
+            font-size: 1.2rem;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .btn-close {
+            margin-top: 20px;
+            background: var(--shrine-red);
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="shrine-container">
+    <div class="roof"></div>
+    
+    <div class="instruction-panel">
+        <p>ตั้งจิตอธิษฐาน<br>ตั้งคำถามที่ต้องการในใจ</p>
+    </div>
+
+    <div class="siamsi-box" id="siamsiBox">
+        <div class="sticks-container">
+            <div class="stick"><div class="stick-top"></div></div>
+            <div class="stick"><div class="stick-top"></div></div>
+            <div class="stick"><div class="stick-top"></div></div>
+        </div>
+        <div class="cylinder">
+            <div class="emblem"></div>
+        </div>
+    </div>
+
+    <button class="btn-start" onclick="startShake()">เริ่มเซียมซี</button>
+</div>
+
+<div class="overlay" id="overlay">
+    <div class="result-card">
+        <div class="result-number" id="resNo">0</div>
+        <div class="result-text" id="resText">คำทำนาย...</div>
+        <button class="btn-close" onclick="closeResult()">ปิด</button>
+    </div>
+</div>
+
+<script>
+    const predictions = {
+        1: "วาสนาเศรษฐีหยิบจับโชค บุญเก่าที่เคยทำมาเริ่มส่งผลหนุนนำ ให้พบเจอผู้อุปถัมภ์ที่สูงด้วยบารมี พลิกฟื้นดวงชะตาจากหน้ามือเป็นหลังมือ ประสบความสำเร็จเกินความคาดหมาย",
+        2: "ชะตาฟ้าลิขิตมิตรเกื้อหนุน จะมีมิตรแท้จากทิศอุดรนำพาข่าวดีมาให้ สิ่งที่รอคอยจะสมหวังดังใจนึก ดวงชะตาช่วงนี้ตกเลขงมงคล ทำการค้าขายสิ่งใดก็จะมีแต่กำไรมหาศาล",
+        3: "แสงสุริยาฉายส่องทาง อุปสรรคที่เคยบังตาจะมลายหายไป เหมือนฟ้าหลังฝนที่สดใสกว่าเดิม จงเตรียมรับโอกาสใหญ่ที่จะเข้ามาหาคุณภายในช่วงสามเดือนนี้",
+        4: "ดวงนารีอุปถัมภ์ค้ำชู หากเป็นบุรุษจะได้คู่ครองส่งเสริม หากเป็นสตรีจะได้มิตรหญิงผู้ใหญ่คอยดัน ดวงชะตาพุ่งแรงในเรื่องชื่อเสียง จะได้รับคำชมเชยจากคนรอบข้าง",
+        5: "บารมีโชติช่วงชัชวาล ขอให้บุญกุศลที่ท่านสร้างมา หนุนนำให้ชีวิตรุ่งโรจน์ดั่งแสงตะวัน ปราศจากอุปสรรคขัดขวาง มีแต่ความเจริญรุ่งเรืองสืบไปในทิศทั้งสี่ สมบูรณ์พร้อมด้วยลาภ ยศ สรรเสริญ และความสุขเกษมสำราญทุกเมื่อเทอญ",
+        6: "กายาแข็งแกร่งดั่งภูผา ขอให้ธาตุทั้งสี่ในร่างกายสมดุล พละกำลังกลับมาเต็มเปี่ยมดังเดิม โรคภัยไข้เจ็บที่เบียดเบียนขอให้สลายไปกับสายน้ำ ไม่กลับมากล้ำกราย",
+        7: "จิตสดใสกายไร้โรคา เมื่อจิตใจเป็นสุข ร่างกายย่อมแข็งแรงตาม พักผ่อนให้เพียงพอแล้วจะดี ขอให้อายุยืนยาวประดุจไม้ใหญ่มั่นคงไม่มีสิ่งใดมาบั่นทอนสุขภาพได้",
+        8: "พรจากสรวงสวรรค์คุ้มครอง ขอให้สิ่งศักดิ์สิทธิ์ปกปักษ์รักษา ให้ท่านมีผิวพรรณผ่องใสและใจกายเบา เดินเหินไปทิศทางใดก็แคล้วคลาดปลอดภัย ร่างกายฟื้นตัวเร็ววัน",
+        9: "อายุวัฒนะมงคลชัย ความเจ็บไข้จะกลายเป็นเรื่องอดีต ร่างกายจะได้รับพลังงานใหม่ที่สดชื่น กินอิ่มนอนหลับไร้ความกังวล ตื่นมาพร้อมกับสุขภาพที่ยอดเยี่ยมทุกวัน",
+        10: "ปัดเป่าโรคร้ายกลายเป็นดี ขอให้ยาดีหมอเก่งปรากฏตรงหน้า รักษาอาการให้หายขาดปลิดทิ้ง สุขภาพแข็งแรงจนคนรอบข้างแปลกใจ มีแรงทำสิ่งที่รักไปอีกนาน",
+        11: "บุพเพสันนิวาสนำพากัน คนที่ใช่จะเดินเข้ามาในจังหวะที่เหมาะสม ไม่ต้องวิ่งตามให้เหนื่อยใจ เป็นคู่แท้ที่เกื้อกูลทั้งทางโลกและทางธรรม อยู่ด้วยกันแล้วร่มเย็นเป็นสุข",
+        12: "รักมั่นขวัญยืนยาวนาน ความเข้าใจผิดจะคลี่คลาย กลายเป็นความผูกพันที่แน่นแฟ้นยิ่งกว่าเดิม คนมีคู่จะได้รับข่าวดีเรื่องทายาท หรือการสร้างรากฐานครอบครัวที่มั่นคง",
+        13: "เสน่ห์เมตตามหานิยม ดวงความรักโดดเด่นเป็นพิเศษ ใครเห็นใคร่รัก ใครทักใคร่หลง จะมีคนนิสัยดี ฐานะมั่นคง เข้ามาทำความรู้จักและมอบความจริงใจให้",
+        14: "ข้ามผ่านกำแพงหัวใจ ความรักที่เคยเจ็บปวดจะได้รับการเยียวยาด้วยรักครั้งใหม่ที่บริสุทธิ์ พบเจอคนที่เป็นทั้งเพื่อนคู่คิดและคนรักที่ซื่อสัตย์ต่อกันตลอดไป",
+        15: "วาสนารักนิรันดร์ ดวงชะตาความรักตกที่นั่งมงคล คู่ครองจะนำโชคลาภมาให้ถึงบ้าน ร่วมสร้างฐานะจนเป็นปึกแผ่น เป็นที่อิจฉาของคนทั้งหลาย",
+        16: "เคราะห์ภัยมลายสูญ เคราะห์กรรมที่เคยติดขัดขอให้จบสิ้นลง ณ วินาทีนี้เป็นต้นไป ขอให้พระแม่คงคาสูบเอาความทุกข์ระทมทิ้งไป เหลือไว้แต่ความสุข",
+        17: "อุปสรรคพ่ายแพ้บารมี ศัตรูหมู่มารที่คิดร้ายจะแพ้ภัยตัวเอง ไม่สามารถทำอันตรายคุณได้ ทางที่เคยตันจะเปิดออก แสงสว่างแห่งปัญญาจะชี้ทางรอดให้คุณ",
+        18: "ชำระล้างมลทินโทษ ขอให้หยาดน้ำมนต์ศักดิ์สิทธิ์ชะล้างความโชคร้ายออกจากชีวิต เปลี่ยนร้ายกลายเป็นดี สิ่งที่เคยสูญเสียไปจะได้รับกลับมาคืนมาเท่าตัว",
+        19: "หลุดพ้นจากพันธนาการ ความเครียดและความวิตกกังวลจะหายไปเหมือนควันไฟในอากาศ ชีวิตจะกลับมามีความสมดุล สงบสุขและพบกับอิสรภาพที่แท้จริง",
+        20: "สยบดวงตกยกชะตา เคราะห์ซ้ำกรรมซัดจะหยุดลง แผ่นดินที่เคยแห้งแล้งจะมีฝนโปรยปราย ตื่นจากฝันร้ายเพื่อพบกับรุ่งอรุณแห่งชีวิตใหม่ที่เต็มไปด้วยความหวัง",
+        21: "เงินทองไหลมาเทมา ลาภลอยจากการเสี่ยงโชคมีเกณฑ์ปรากฏชัดเจน รับทรัพย์ก้อนโต กระแสเงินสดหมุนเวียนคล่องตัว ไม่ขัดสน มีกินมีใช้เหลือเก็บ",
+        22: "เศรษฐีใหม่ในเร็ววัน การลงทุนที่ลงแรงไว้จะออกดอกออกผลเป็นกำไรมหาศาล มีโชคลาภจากทิศบูรพา ทรัพย์สินเงินทองจะเพิ่มพูนดั่งทวีคูณ",
+        23: "ปลดหนี้สินทวีทรัพย์ ภาระทางการเงินที่เคยหนักอึ้งจะได้รับการคลี่คลายอย่างปาฏิหาริย์ จะมีรายได้ช่องทางใหม่ ๆ เข้ามาไม่ขาดสาย จนตั้งตัวได้มั่นคง",
+        24: "ถุงเงินถุงทองไม่รั่วไหล มีเกณฑ์ได้ทรัพย์มรดก หรือของขวัญล้ำค่าจากผู้ใหญ่ที่เคารพรัก การเงินอยู่ในช่วงขาขึ้นอย่างมั่นคง หยิบจับอะไรก็กลายเป็นทอง",
+        25: "โชคลาภหล่นทับ จะได้ลาภแบบไม่คาดฝันจากการเดินทาง หรือการเจรจาติดต่อธุรกิจ ดวงการเงินพุ่งแรงที่สุดในรอบปี เตรียมตัวรับทรัพย์จัดสรรเข้าบัญชี",
+        26: "ร่มเย็นเป็นสุขทุกเมื่อ ขอให้บ้านคือวิมานที่สงบสุข สมาชิกในครอบครัวรักใคร่กลมเกลียว ไร้เรื่องร้อนใจมาเบียดเบียน มีแต่เสียงหัวเราะและรอยยิ้ม",
+        27: "ความสำเร็จที่งดงาม ความพยายามที่ผ่านมาจะไม่สูญเปล่า ผลลัพธ์ที่ได้จะยิ่งใหญ่เกินคาด เป็นที่ยอมรับนับถือของคนทั่วไป ก้าวหน้าในหน้าที่การงานอย่างรวดเร็ว",
+        28: "เทวดาปกป้องรักษา ไปที่ไหนก็มีแต่คนเมตตาเอ็นดู เทพไท้เทวาคอยคุ้มครองทุกย่างก้าว อันตรายใดๆ ไม่พาลพบ มีแต่ความสิริมงคลบังเกิดแก่ตัว",
+        29: "ปัญญาบารมีเฉียบคม ขอให้มีสติปัญญาที่เฉลียวฉลาด แก้ไขปัญหาทุกอย่างได้อย่างอัศจรรย์ เรียนรู้สิ่งใดก็แตกฉาน เป็นผู้นำที่น่านับถือและมีวิสัยทัศน์กว้างไกล",
+        30: "สมปรารถนาทุกประการ คิดหวังสิ่งใดที่เป็นไปในทางธรรม ขอให้สิ่งนั้นสำเร็จพลันโดยง่าย ชีวิตเต็มไปด้วยความเป็นสิริมงคล มีความสุขทั้งกายและใจตลอดไป"
+    };
+
+    function startShake() {
+        const box = document.getElementById('siamsiBox');
+        box.classList.add('shaking');
+        
+        // เขย่า 1.5 วินาทีแล้วหยุด
+        setTimeout(() => {
+            box.classList.remove('shaking');
+            showResult();
+        }, 1500);
+    }
+
+    function showResult() {
+        const num = Math.floor(Math.random() * 30) + 1;
+        document.getElementById('resNo').innerText = "หมายเลขที่ " + num;
+        document.getElementById('resText').innerText = predictions[num];
+        document.getElementById('overlay').style.display = 'flex';
+    }
+
+    function closeResult() {
+        document.getElementById('overlay').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
